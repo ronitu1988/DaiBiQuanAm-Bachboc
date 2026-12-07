@@ -16,8 +16,8 @@ def main():
     if len(sys.argv) > 1:
         base = sys.argv[1].rstrip("/")
     else:
-        # base = "https://YOUR-DOMAIN.com"
-        base = "localhost:8080"
+        base = "https://bachboc-qr.onrender.com/"
+        # base = "localhost:8080"
 
     # Ensure we point to the pdfs folder
     if not base.endswith("/pdfs"):
