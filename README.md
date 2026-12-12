@@ -1,6 +1,6 @@
 # Bách Bốc QR - Website
 
-Website mô phỏng tấm áp phích truyền thống "Bách Bốc QR" của Chùa Phúc An.
+Website mô phỏng tấm áp phích truyền thống "Bách Bốc QR" của Chùa Đại Bi Quan Âm
 
 ## Tính năng
 
@@ -97,4 +97,4 @@ python3 generate_qrcodes.py https://ten-mien-cua-ban.com
 - Font chữ tiêu đề dùng Ma Shan Zheng (phong cách thư pháp).
 
 ---
-Chùa Phúc An • Bách Bốc QR
+Chùa Đại Bi Quan Âm • Bách Bốc QR
