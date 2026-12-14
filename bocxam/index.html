@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c41e3a">
+<title>Lắc xâm - Chùa Đại Bi Quan Âm</title>
+<meta name="description" content="Lắc ống xâm, nhận thẻ số và mở quẻ. Trò chơi mang tính giải trí và chiêm nghiệm.">
+<style>
+@font-face{font-family:"MaShanZheng";src:url("../assets/MaShanZheng-Regular.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"DejaVu";src:url("../assets/DejaVuSans.ttf") format("truetype");font-weight:normal}
+@font-face{font-family:"DejaVu";src:url("../assets/DejaVuSans-Bold.ttf") format("truetype");font-weight:bold}
+:root{--red:#c41e3a;--dred:#7d1018;--yel:#f9e79f;--ink:#3a1810;--soft:#7b5a45;--gold:#a87510}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:100%}
+body{min-height:100%;background:linear-gradient(180deg,#f5e6c8,#e8d5a3);color:var(--ink);font-family:"DejaVu","Noto Sans",system-ui,sans-serif;line-height:1.5;overflow-x:hidden;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.wrap{max-width:480px;margin:0 auto;padding:12px}
+.poster{background:var(--yel);border:8px solid var(--red);box-shadow:0 0 0 3px var(--yel),0 0 0 6px var(--red),0 12px 36px rgba(0,0,0,.25);padding:20px 16px 22px;text-align:center;position:relative;overflow:hidden}
+.poster:before{content:"";position:absolute;inset:4px;border:1px solid rgba(196,30,58,.45);pointer-events:none}
+h1{font-family:"MaShanZheng",serif;font-weight:normal;font-size:52px;line-height:1.1;color:var(--red);letter-spacing:.06em}
+.sub{margin:8px auto 0;max-width:300px;font-size:14px;color:var(--soft)}
+.stage{position:relative;width:240px;height:410px;margin:8px auto 0}
+.shaker{position:absolute;left:20px;bottom:6px;width:200px;height:390px;transform-origin:50% 100%}
+.sticks div{position:absolute;bottom:112px;width:12px;height:190px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#b98f4a,#ecd08f 45%,#a97f3c);transform-origin:50% 100%;z-index:1}
+.sticks div:nth-child(1){left:54px;transform:rotate(-11deg)}
+.sticks div:nth-child(2){left:70px;transform:rotate(-6deg);height:176px}
+.sticks div:nth-child(3){left:84px;transform:rotate(-2deg);height:196px}
+.sticks div:nth-child(4){left:116px;transform:rotate(3deg);height:182px}
+.sticks div:nth-child(5){left:130px;transform:rotate(7deg)}
+.sticks div:nth-child(6){left:144px;transform:rotate(12deg);height:172px}
+.pick{position:absolute;left:99px;bottom:112px;width:22px;height:190px;border-radius:4px 4px 0 0;background:linear-gradient(90deg,#c9a057,#f8e1a8 45%,#b98f4a);z-index:1;transition:transform .9s cubic-bezier(.2,.9,.25,1.1),box-shadow .9s;display:flex;justify-content:center;padding-top:8px;color:var(--dred);font-weight:bold;font-size:13px;line-height:1.05;writing-mode:vertical-rl;text-orientation:upright}
+.pick.out{transform:translateY(-78px);box-shadow:0 0 24px 6px rgba(196,30,58,.45)}
+.tube{position:absolute;left:20px;bottom:0;width:160px;height:204px;z-index:2;border-radius:10px 10px 26px 26px;background:linear-gradient(90deg,var(--dred),var(--red) 38%,var(--dred));box-shadow:inset 0 0 0 3px rgba(0,0,0,.18),0 14px 24px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.tube:before,.tube:after{content:"";position:absolute;left:0;right:0;height:14px;background:linear-gradient(#e0b13e,#8a5d0a 90%)}
+.tube:before{top:0;border-radius:10px 10px 0 0}
+.tube:after{bottom:0;border-radius:0 0 26px 26px}
+.tube b{font-family:"MaShanZheng","Noto Serif CJK SC","Songti SC",serif;font-weight:normal;font-size:86px;color:#f6d56f;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.shaking{animation:shake .5s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:rotate(0) translateX(0)}20%{transform:rotate(-10deg) translateX(-8px)}40%{transform:rotate(8deg) translateX(8px)}60%{transform:rotate(-9deg) translateX(-6px)}80%{transform:rotate(7deg) translateX(6px)}}
+.shaking .sticks div{animation:rattle .22s ease-in-out infinite alternate}
+.shaking .sticks div:nth-child(odd){animation-duration:.17s;animation-direction:alternate-reverse}
+@keyframes rattle{from{margin-bottom:0}to{margin-bottom:22px}}
+.btn{margin-top:12px;appearance:none;border:0;border-radius:999px;padding:16px 46px;font:bold 19px/1 "DejaVu",sans-serif;color:#fff7e0;background:linear-gradient(var(--red),var(--dred));box-shadow:0 6px 0 #4b0d08,0 12px 20px rgba(0,0,0,.28);touch-action:manipulation}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #4b0d08}
+.btn:disabled{opacity:.6}
+.hint{margin-top:20px;font-size:13.5px;color:var(--soft)}
+.foot{margin:14px 6px 8px;text-align:center;font-size:12.5px;color:var(--soft)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#fff8e3;border-top:5px solid var(--red);border-radius:22px 22px 0 0;padding:24px 24px calc(24px + env(safe-area-inset-bottom,0px));text-align:center;transform:translateY(105%);transition:transform .55s cubic-bezier(.2,.8,.2,1);box-shadow:0 -12px 40px rgba(0,0,0,.35)}
+.sheet.open{transform:none}
+.sheet .no{font-size:15px;color:var(--soft)}
+.sheet .num{font-family:"MaShanZheng",serif;font-size:76px;line-height:1.1;color:var(--red)}
+.sheet p{font-size:15px;color:var(--soft);margin-top:2px}
+.open-q{display:block;margin-top:18px;padding:16px;border-radius:14px;background:linear-gradient(var(--red),var(--dred));color:#fff7e0;font-weight:bold;font-size:18px;text-decoration:none;box-shadow:0 5px 0 #4b0d08}
+.open-q:active{transform:translateY(3px);box-shadow:0 2px 0 #4b0d08}
+.row{display:flex;gap:10px;margin-top:14px}
+.row button{flex:1;padding:13px;border-radius:12px;font:bold 15px "DejaVu",sans-serif;border:2px solid var(--red);color:var(--red);background:transparent}
+@media (prefers-reduced-motion:reduce){.shaking{animation-duration:1.2s}.shaking .sticks div{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="poster">
+    <h1>LẮC XÂM</h1>
+    <p class="sub">Tĩnh tâm, khấn điều bạn muốn hỏi, rồi lắc ống xâm.</p>
+    <div class="stage">
+      <div class="shaker" id="shaker">
+        <div class="sticks"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+        <div class="pick" id="pick"><span id="pn">000</span></div>
+        <div class="tube"><b>签</b></div>
+      </div>
+    </div>
+    <button class="btn" id="btn">Lắc xâm</button>
+    <p class="hint" id="hint">Bấm nút hoặc lắc điện thoại. Mỗi lần xin nên hỏi một việc.</p>
+  </div>
+  <p class="foot">Chùa Đại Bi Quan Âm • Trò chơi mang tính giải trí &amp; chiêm nghiệm</p>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-label="Thẻ xâm">
+  <div class="no">Bạn xin được thẻ số</div>
+  <div class="num" id="sNum">000</div>
+  <p>Mở phiếu để xem lời xâm.</p>
+  <a class="open-q" id="sLink" href="#" target="_blank" rel="noopener">Mở quẻ</a>
+  <div class="row"><button id="again">Xin lại</button><button id="close">Đóng</button></div>
+</div>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+  var busy=false;
+  // Thư mục pdfs nằm ở gốc site: /pdfs/003.pdf, dù trang là /bocxam hay /bocxam/
+  var PDF_BASE=new URL("../pdfs/",location.href).href;
+  function pad(n){return String(n).padStart(3,"0")}
+
+  // Chỉ chọn số có file PDF thật (tránh lỗi 404 khi chưa đủ 100 file)
+  async function exists(num){
+    try{
+      var r=await fetch(PDF_BASE+num+".pdf",{method:"HEAD",cache:"no-store"});
+      return r.ok&&/pdf/i.test(r.headers.get("content-type")||"");
+    }catch(e){return true} // không kiểm tra được thì cứ tin là có
+  }
+  async function drawNumber(){
+    for(var i=0;i<40;i++){
+      var num=pad(1+Math.floor(Math.random()*100));
+      if(await exists(num))return num;
+    }
+    return pad(1+Math.floor(Math.random()*100));
+  }
+
+  async function shake(){
+    if(busy)return;busy=true;$("btn").disabled=true;
+    $("sheet").classList.remove("open");$("pick").classList.remove("out");
+    $("hint").textContent="Đang lắc...";
+    $("shaker").classList.add("shaking");
+    try{navigator.vibrate&&navigator.vibrate([80,60,80,60,80,60,80,60,80])}catch(e){}
+    var results=await Promise.all([drawNumber(),sleep(2300)]);
+    var num=results[0];
+    $("shaker").classList.remove("shaking");
+    $("pn").textContent=num;
+    await sleep(250);
+    $("pick").classList.add("out");
+    try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}
+    await sleep(1500);
+    $("sNum").textContent=num;
+    $("sLink").href=PDF_BASE+num+".pdf";
+    $("sheet").classList.add("open");
+    $("hint").textContent="Bạn xin được thẻ số "+num+".";
+    $("btn").disabled=false;busy=false;
+  }
+
+  var motionOn=false,last=null;
+  function onMotion(e){
+    var a=e.accelerationIncludingGravity;if(!a||busy)return;
+    var x=a.x||0,y=a.y||0,z=a.z||0;
+    if(last){var d=Math.abs(x-last.x)+Math.abs(y-last.y)+Math.abs(z-last.z);if(d>34)shake()}
+    last={x:x,y:y,z:z};
+  }
+  async function enableMotion(){
+    if(motionOn||!window.DeviceMotionEvent)return;
+    try{
+      if(typeof DeviceMotionEvent.requestPermission==="function"){
+        var r=await DeviceMotionEvent.requestPermission();if(r!=="granted")return;
+      }
+      window.addEventListener("devicemotion",onMotion);motionOn=true;
+    }catch(e){}
+  }
+  $("btn").addEventListener("click",function(){enableMotion();shake()});
+  $("again").addEventListener("click",shake);
+  $("close").addEventListener("click",function(){$("sheet").classList.remove("open")});
+})();
+</script>
+</body>
+</html>
